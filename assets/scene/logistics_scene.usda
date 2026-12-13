@@ -1,0 +1,2610 @@
+#usda 1.0
+(
+    endTimeCode = 1000000
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 30
+    upAxis = "Z"
+)
+
+def "Render" (
+    hide_in_stage_window = true
+    no_delete = true
+)
+{
+    def "OmniverseKit"
+    {
+        def "HydraTextures" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            def RenderProduct "omni_kit_widget_viewport_ViewportTexture_0" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </OmniverseKit_Persp>
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+        }
+    }
+
+    def RenderSettings "OmniverseGlobalRenderSettings" (
+        prepend apiSchemas = ["OmniRtxSettingsGlobalRtAdvancedAPI_1", "OmniRtxSettingsGlobalPtAdvancedAPI_1"]
+        no_delete = true
+    )
+    {
+        rel products = </Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0>
+    }
+
+    def "Vars"
+    {
+        def RenderVar "LdrColor" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            uniform string sourceName = "LdrColor"
+        }
+    }
+}
+
+def PhysicsScene "physicsScene" (
+    prepend apiSchemas = ["PhysxSceneAPI"]
+)
+{
+    vector3f physics:gravityDirection = (0, 0, -1)
+    float physics:gravityMagnitude = 9.81
+    uniform token physxScene:broadphaseType = "MBP"
+    bool physxScene:enableCCD = 1
+    bool physxScene:enableGPUDynamics = 0
+    bool physxScene:enableStabilization = 0
+    uniform token physxScene:solverType = "TGS"
+    uint physxScene:timeStepsPerSecond = 120
+}
+
+def "World"
+{
+    def Xform "Looks"
+    {
+        def Material "World_floor"
+        {
+            token outputs:surface.connect = </World/Looks/World_floor/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.86, 0.86, 0.82)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "line"
+        {
+            token outputs:surface.connect = </World/Looks/line/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.03, 0.03, 0.03)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Track_stop_line"
+        {
+            token outputs:surface.connect = </World/Looks/World_Track_stop_line/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.05, 0.05)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_body"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_body/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.2, 0.2, 0.22)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_bed_riser"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_bed_riser/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.2, 0.2, 0.22)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_bed_floor"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_bed_floor/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.8, 0.1)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_bed_wall_front"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_bed_wall_front/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.8, 0.1)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_bed_wall_back"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_bed_wall_back/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.8, 0.1)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_bed_wall_left"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_bed_wall_left/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.8, 0.1)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_bed_wall_right"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_bed_wall_right/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.95, 0.8, 0.1)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_caster"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_caster/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6, 0.6, 0.6)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_front_skid"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_front_skid/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.6, 0.6, 0.6)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_Duckiebot_chassis_mast"
+        {
+            token outputs:surface.connect = </World/Looks/World_Duckiebot_chassis_mast/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.2, 0.2, 0.22)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "duckie_led"
+        {
+            token outputs:surface.connect = </World/Looks/duckie_led/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.1, 0.1, 0.1)
+                color3f inputs:emissiveColor = (0, 0, 0)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "left_wheel"
+        {
+            token outputs:surface.connect = </World/Looks/left_wheel/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.05, 0.05, 0.05)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "right_wheel"
+        {
+            token outputs:surface.connect = </World/Looks/right_wheel/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.05, 0.05, 0.05)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "World_table"
+        {
+            token outputs:surface.connect = </World/Looks/World_table/Shader.outputs:surface>
+
+            def Shader "Shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.72, 0.58, 0.4)
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "visual_material"
+        {
+            token outputs:surface.connect = </World/Looks/visual_material/shader.outputs:surface>
+
+            def Shader "shader"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                float3 inputs:diffuseColor = (0.85, 0.05, 0.05)
+                token outputs:surface
+            }
+        }
+    }
+
+    def "Lights"
+    {
+        def DomeLight "dome"
+        {
+            float inputs:intensity = 800
+        }
+
+        def DistantLight "sun"
+        {
+            float inputs:angle = 1
+            float inputs:intensity = 1500
+            float3 xformOp:rotateXYZ = (-35, 20, 0)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+
+    def Cube "floor" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/World_floor>
+        rel material:binding:physics = </World/PhysicsMaterials/floor> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 1
+        float3 xformOp:scale = (4, 4, 0.02)
+        double3 xformOp:translate = (0.6, 0.3, -0.01)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def "PhysicsMaterials"
+    {
+        def Material "floor" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.8
+            float physics:restitution = 0
+            float physics:staticFriction = 0.8
+            uniform token physxMaterial:frictionCombineMode = "average"
+        }
+
+        def Material "caster" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.05
+            float physics:restitution = 0
+            float physics:staticFriction = 0.05
+            uniform token physxMaterial:frictionCombineMode = "min"
+        }
+
+        def Material "wheel" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1.5
+            float physics:restitution = 0
+            float physics:staticFriction = 1.5
+            uniform token physxMaterial:frictionCombineMode = "max"
+        }
+
+        def Material "table" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 0.7
+            float physics:restitution = 0
+            float physics:staticFriction = 0.8
+            uniform token physxMaterial:frictionCombineMode = "average"
+        }
+
+        def Material "gripper" (
+            prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+            uniform token physxMaterial:frictionCombineMode = "max"
+        }
+
+        def Material "cube" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 1
+        }
+    }
+
+    def Xform "Track"
+    {
+        def Cube "line_00" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 90
+            float3 xformOp:scale = (0.415, 0.03, 0.001)
+            double3 xformOp:translate = (1.75, -0.95, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_01" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 91.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7498096443163718, -0.7412761225269326, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_02" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 93.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7490485839347207, -0.7238449739774011, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_03" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 96.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7475279118931113, -0.7064636130064579, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_04" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 98.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7452505228772037, -0.6891651260226035, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_05" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 101.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7422207520264283, -0.6719824416789932, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_06" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 103.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7384443666818004, -0.6549482681918752, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_07" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 106.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7339285554074593, -0.6380950310786411, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_08" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 108.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.728681914306827, -0.6214548114340115, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_09" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 111.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.722714430659439, -0.6050592848618481, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_10" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 113.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7160374639095874, -0.588939661178842, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_11" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 116.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7086637240429745, -0.5731266250048532, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_12" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 118.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.7006072473925322, -0.5576502773529932, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_13" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 121.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.691883369919465, -0.5425400783306351, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_14" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 123.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.6825086980203756, -0.5278247910604259, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_15" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 126.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.6725010769160455, -0.5135324269280466, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_16" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 128.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.6618795566820428, -0.4996901922609479, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_17" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 131.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.6506643559858205, -0.48632443653956, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_18" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 133.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.6388768235993343, -0.4734606022395583, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_19" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 136.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.6265393977604417, -0.4611231764006656, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_20" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 138.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.61367556346044, -0.44933564401417947, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_21" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 141.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.600309807739052, -0.43812044331795724, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_22" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 143.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.5864675730719535, -0.42749892308395454, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_23" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 146.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.5721752089395742, -0.41749130197962436, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_24" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 148.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.557459921669365, -0.408116630080535, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_25" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 151.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.5423497226470069, -0.3993927526074678, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_26" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 153.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.5268733749951466, -0.3913362759570256, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_27" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 156.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.5110603388211579, -0.38396253609041253, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_28" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 158.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.4949407151381517, -0.37728556934056084, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_29" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 161.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.4785451885659884, -0.3713180856931728, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_30" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 163.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.4619049689213588, -0.3660714445925408, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_31" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 166.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.4450517318081249, -0.36155563331819957, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_32" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 168.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.4280175583210069, -0.35777924797357163, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_33" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 171.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.4108348739773964, -0.3547494771227962, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_34" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 173.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.393536386993542, -0.3524720881068887, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_35" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 176.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.376155026022599, -0.3509514160652792, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_36" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 178.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (1.3587238774730674, -0.35019035568362833, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_37" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 180
+            float3 xformOp:scale = (0.415, 0.03, 0.001)
+            double3 xformOp:translate = (1.1500000000000001, -0.34999999999999987, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_38" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 178.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.9412761225269328, -0.3498096443163714, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_39" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 176.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.9238449739774013, -0.3490485839347205, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_40" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 173.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.9064636130064582, -0.347527911893111, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_41" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 171.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.8891651260226037, -0.3452505228772035, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_42" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 168.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.8719824416789934, -0.3422207520264281, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_43" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 166.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.8549482681918754, -0.3384443666818001, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_44" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 163.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.8380950310786413, -0.33392855540745886, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_45" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 161.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.8214548114340117, -0.3286819143068269, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_46" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 158.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.8050592848618483, -0.32271443065943883, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_47" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 156.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.7889396611788422, -0.3160374639095872, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_48" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 153.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.7731266250048534, -0.30866372404297415, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_49" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 151.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.7576502773529934, -0.3006072473925319, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_50" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 148.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.7425400783306353, -0.2918833699194647, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_51" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 146.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.7278247910604261, -0.28250869802037526, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_52" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 143.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.7135324269280467, -0.2725010769160452, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_53" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 141.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.699690192260948, -0.26187955668204244, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_54" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 138.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.6863244365395601, -0.25066435598582026, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_55" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 136.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.6734606022395585, -0.23887682359933415, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_56" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 133.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.6611231764006658, -0.2265393977604414, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_57" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 131.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.6493356440141796, -0.21367556346043978, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_58" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 128.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.6381204433179575, -0.20030980773905188, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_59" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 126.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.6274989230839547, -0.18646757307195327, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_60" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 123.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.6174913019796247, -0.1721752089395739, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_61" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 121.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.6081166300805352, -0.15745992166936468, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_62" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 118.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.599392752607468, -0.14234972264700665, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_63" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 116.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.5913362759570258, -0.1268733749951465, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_64" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 113.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.5839625360904127, -0.11106033882115768, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_65" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 111.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.5772855693405611, -0.09494071513815154, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_66" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 108.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.571318085693173, -0.07854518856598815, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_67" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 106.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.566071444592541, -0.06190496892135858, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_68" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 103.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.5615556333181997, -0.045051731808124544, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_69" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 101.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.5577792479735717, -0.0280175583210064, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_70" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 98.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.5547494771227963, -0.010834873977396166, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_71" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 96.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.5524720881068889, 0.006463613006458254, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_72" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 93.75
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.5509514160652794, 0.023844973977401356, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_73" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 91.25
+            float3 xformOp:scale = (0.03245191, 0.03, 0.001)
+            double3 xformOp:translate = (0.5501903556836285, 0.04127612252693297, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_74" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 90
+            float3 xformOp:scale = (0.415, 0.03, 0.001)
+            double3 xformOp:translate = (0.55, 0.25000000000000017, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_75" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 88.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5500951778418142, 0.45436193873653374, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_76" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 86.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5504757080326397, 0.4630775130112996, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_77" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 83.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5512360440534444, 0.4717681934967711, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_78" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 81.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5523747385613982, 0.4804174369886983, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_79" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 78.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5538896239867859, 0.4890087791605035, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_80" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 76.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5557778166590999, 0.49752586590406256, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_81" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 73.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5580357222962705, 0.5059524844606795, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_82" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 71.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5606590428465865, 0.5142725942829944, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_83" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 68.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5636427846702805, 0.522470357569076, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_84" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 66.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5669812680452063, 0.5305301694105791, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_85" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 63.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5706681379785128, 0.5384366874975735, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_86" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 61.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5746963763037339, 0.5461748613235036, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_87" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 58.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5790583150402675, 0.5537299608346826, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_88" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 56.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5837456509898122, 0.5610876044697872, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_89" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 53.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5887494615419773, 0.5682337865359769, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_90" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 51.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5940602216589788, 0.5751549038695262, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_91" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 48.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.5996678220070899, 0.5818377817302202, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_92" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 46.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6055615882003329, 0.588269698880221, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_93" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 43.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6117303011197792, 0.5944384117996674, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_94" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 41.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.61816221826978, 0.6003321779929105, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_95" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 38.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.624845096130474, 0.6059397783410215, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_96" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 36.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6317662134640233, 0.6112505384580229, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_97" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 33.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.638912395530213, 0.6162543490101879, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_98" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 31.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6462700391653176, 0.6209416849597326, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_99" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 28.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6538251386764966, 0.6253036236962661, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_100" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 26.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6615633125024267, 0.6293318620214874, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_101" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 23.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6694698305894211, 0.6330187319547939, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_102" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 21.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6775296424309242, 0.6363572153297197, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_103" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 18.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6857274057170059, 0.6393409571534137, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_104" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 16.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.6940475155393206, 0.6419642777037298, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_105" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 13.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.7024741340959376, 0.6442221833409003, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_106" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 11.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.7109912208394966, 0.6461103760132143, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_107" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 8.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.7195825630113019, 0.647625261438602, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_108" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 6.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.728231806503229, 0.6487639559465558, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_109" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 3.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.7369224869887006, 0.6495242919673605, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_110" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 1.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (0.7456380612634664, 0.649904822158186, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_111" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float3 xformOp:scale = (0.365, 0.03, 0.001)
+            double3 xformOp:translate = (0.925, 0.6500000000000001, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "line_112" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 1.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1043619387365338, 0.6500951778418143, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_113" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 3.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1130775130112993, 0.6504757080326398, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_114" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 6.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.121768193496771, 0.6512360440534445, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_115" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 8.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1304174369886983, 0.6523747385613983, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_116" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 11.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1390087791605035, 0.653889623986786, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_117" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 13.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1475258659040626, 0.6557778166591, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_118" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 16.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1559524844606794, 0.6580357222962705, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_119" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 18.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1642725942829943, 0.6606590428465866, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_120" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 21.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1724703575690758, 0.6636427846702806, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_121" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 23.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.180530169410579, 0.6669812680452064, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_122" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 26.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1884366874975734, 0.6706681379785129, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_123" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 28.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.1961748613235035, 0.674696376303734, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_124" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 31.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2037299608346825, 0.6790583150402676, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_125" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 33.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2110876044697871, 0.6837456509898123, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_126" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 36.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.218233786535977, 0.6887494615419774, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_127" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 38.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2251549038695262, 0.6940602216589787, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_128" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 41.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2318377817302202, 0.6996678220070899, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_129" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 43.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2382696988802209, 0.705561588200333, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_130" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 46.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2444384117996672, 0.7117303011197793, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_131" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 48.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2503321779929104, 0.7181622182697801, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_132" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 51.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2559397783410216, 0.7248450961304741, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_133" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 53.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2612505384580228, 0.7317662134640234, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_134" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 56.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2662543490101879, 0.738912395530213, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_135" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 58.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2709416849597326, 0.7462700391653176, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_136" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 61.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.275303623696266, 0.7538251386764967, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_137" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 63.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.279331862021487, 0.7615633125024268, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_138" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 66.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2830187319547939, 0.7694698305894212, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_139" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 68.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2863572153297196, 0.7775296424309243, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_140" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 71.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2893409571534136, 0.7857274057170059, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_141" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 73.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2919642777037295, 0.7940475155393207, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_142" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 76.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2942221833409002, 0.8024741340959377, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_143" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 78.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2961103760132142, 0.8109912208394967, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_144" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 81.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.297625261438602, 0.819582563011302, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_145" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 83.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2987639559465558, 0.8282318065032291, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_146" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 86.25
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2995242919673604, 0.8369224869887006, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_147" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 88.75
+            float3 xformOp:scale = (0.023725955, 0.03, 0.001)
+            double3 xformOp:translate = (1.2999048221581857, 0.8456380612634664, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "line_148" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/line>
+            double size = 1
+            float xformOp:rotateZ = 90
+            float3 xformOp:scale = (0.915, 0.03, 0.001)
+            double3 xformOp:translate = (1.3, 1.3, 0.0006)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+
+        def Cube "stop_line" (
+            prepend apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            rel material:binding = </World/Looks/World_Track_stop_line>
+            double size = 1
+            float xformOp:rotateZ = 90
+            float3 xformOp:scale = (0.04, 0.18, 0.001)
+            double3 xformOp:translate = (1.3, 1.5, 0.0012)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+        }
+    }
+
+    def Xform "Duckiebot"
+    {
+        def Xform "chassis" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI", "PhysicsArticulationRootAPI", "PhysxArticulationAPI"]
+        )
+        {
+            point3f physics:centerOfMass = (-0.02, 0, 0)
+            float physics:mass = 0.8
+            bool physxArticulation:enabledSelfCollisions = 0
+            int physxArticulation:solverPositionIterationCount = 16
+            int physxArticulation:solverVelocityIterationCount = 4
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0, 0, 0.03180000185966492)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            def Cube "body" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_body>
+                double size = 1
+                float3 xformOp:scale = (0.16, 0.075, 0.03)
+                double3 xformOp:translate = (-0.01, 0, 0.003199999999999998)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "bed_riser" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_bed_riser>
+                double size = 1
+                float3 xformOp:scale = (0.06, 0.05, 0.02)
+                double3 xformOp:translate = (-0.04, 0, 0.0282)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "bed_floor" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_bed_floor>
+                double size = 1
+                float3 xformOp:scale = (0.11, 0.11, 0.005)
+                double3 xformOp:translate = (-0.04, 0, 0.04069999999999999)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "bed_wall_front" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_bed_wall_front>
+                double size = 1
+                float3 xformOp:scale = (0.004, 0.11, 0.02)
+                double3 xformOp:translate = (0.012999999999999992, 0, 0.0532)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "bed_wall_back" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_bed_wall_back>
+                double size = 1
+                float3 xformOp:scale = (0.004, 0.11, 0.02)
+                double3 xformOp:translate = (-0.093, 0, 0.0532)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "bed_wall_left" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_bed_wall_left>
+                double size = 1
+                float3 xformOp:scale = (0.11, 0.004, 0.02)
+                double3 xformOp:translate = (-0.04, 0.05299999999999999, 0.0532)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Cube "bed_wall_right" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_bed_wall_right>
+                double size = 1
+                float3 xformOp:scale = (0.11, 0.004, 0.02)
+                double3 xformOp:translate = (-0.04, -0.05299999999999999, 0.0532)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Sphere "caster" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_caster>
+                rel material:binding:physics = </World/PhysicsMaterials/caster> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                double radius = 0.01
+                double3 xformOp:translate = (-0.075, 0, -0.0218)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Sphere "front_skid" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_front_skid>
+                rel material:binding:physics = </World/PhysicsMaterials/caster> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                double radius = 0.01
+                double3 xformOp:translate = (0.065, 0, -0.0188)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Cube "mast" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/World_Duckiebot_chassis_mast>
+                double size = 1
+                float3 xformOp:scale = (0.012, 0.03, 0.06)
+                double3 xformOp:translate = (0.068, 0, 0.0482)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            }
+
+            def Sphere "led" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding = </World/Looks/duckie_led>
+                double radius = 0.011
+                double3 xformOp:translate = (0.068, 0, 0.0932)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+
+            def Camera "camera"
+            {
+                float2 clippingRange = (0.01, 20)
+                float focalLength = 20
+                float horizontalAperture = 33.563984
+                float verticalAperture = 25.172989
+                quatd xformOp:orient = (-0.6408563852310181, -0.29883623123168945, 0.29883623123168945, 0.6408563852310181)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.07999999821186066, 0, 0.0681999996304512)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+
+        def Xform "left_wheel" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 0.04
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, 0.05, 0.0318)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Cylinder "visual" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Y"
+                double height = 0.02
+                rel material:binding = </World/Looks/left_wheel>
+                double radius = 0.0318
+            }
+
+            def Sphere "collision" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/PhysicsMaterials/wheel> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                double radius = 0.0318
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def PhysicsRevoluteJoint "left_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 0.3
+            float drive:angular:physics:stiffness = 0
+            float drive:angular:physics:targetVelocity = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/Duckiebot/chassis>
+            rel physics:body1 = </World/Duckiebot/left_wheel>
+            point3f physics:localPos0 = (0, 0.05, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+
+        def Xform "right_wheel" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 0.04
+            quatf xformOp:orient = (1, 0, 0, 0)
+            double3 xformOp:translate = (0, -0.05, 0.0318)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
+
+            def Cylinder "visual" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                uniform token axis = "Y"
+                double height = 0.02
+                rel material:binding = </World/Looks/right_wheel>
+                double radius = 0.0318
+            }
+
+            def Sphere "collision" (
+                prepend apiSchemas = ["PhysicsCollisionAPI", "MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/PhysicsMaterials/wheel> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+                double radius = 0.0318
+                token visibility = "invisible"
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def PhysicsRevoluteJoint "right_wheel_joint" (
+            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+        )
+        {
+            float drive:angular:physics:damping = 0.034906585
+            float drive:angular:physics:maxForce = 0.3
+            float drive:angular:physics:stiffness = 0
+            float drive:angular:physics:targetVelocity = 0
+            uniform token drive:angular:physics:type = "force"
+            uniform token physics:axis = "Y"
+            rel physics:body0 = </World/Duckiebot/chassis>
+            rel physics:body1 = </World/Duckiebot/right_wheel>
+            point3f physics:localPos0 = (0, -0.05, 0)
+            point3f physics:localPos1 = (0, 0, 0)
+            quatf physics:localRot0 = (1, 0, 0, 0)
+            quatf physics:localRot1 = (1, 0, 0, 0)
+        }
+    }
+
+    def Cube "table" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+    )
+    {
+        rel material:binding = </World/Looks/World_table>
+        rel material:binding:physics = </World/PhysicsMaterials/table> (
+            bindMaterialAs = "weakerThanDescendants"
+        )
+        double size = 1
+        float3 xformOp:scale = (0.35, 0.6, 0.04)
+        double3 xformOp:translate = (1.575, 1.3, 0.02)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Xform "so101" (
+        prepend references = @../so101/so101.usd@
+    )
+    {
+        float xformOp:rotateZ = 135
+        double3 xformOp:translate = (1.527460703979414, 1.222539296020586, 0.04)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+        over "root_joint"
+        {
+            over "joints"
+            {
+                over "shoulder_pan"
+                {
+                    float drive:angular:physics:damping = 0.05235988
+                    float drive:angular:physics:maxForce = 2.9
+                    float drive:angular:physics:stiffness = 3.4906585
+                    uniform token drive:angular:physics:type = "force"
+                }
+
+                over "shoulder_lift"
+                {
+                    float drive:angular:physics:damping = 0.05235988
+                    float drive:angular:physics:maxForce = 2.9
+                    float drive:angular:physics:stiffness = 3.4906585
+                    uniform token drive:angular:physics:type = "force"
+                }
+
+                over "elbow_flex"
+                {
+                    float drive:angular:physics:damping = 0.05235988
+                    float drive:angular:physics:maxForce = 2.9
+                    float drive:angular:physics:stiffness = 3.4906585
+                    uniform token drive:angular:physics:type = "force"
+                }
+
+                over "wrist_flex"
+                {
+                    float drive:angular:physics:damping = 0.05235988
+                    float drive:angular:physics:maxForce = 2.9
+                    float drive:angular:physics:stiffness = 3.4906585
+                    uniform token drive:angular:physics:type = "force"
+                }
+
+                over "wrist_roll"
+                {
+                    float drive:angular:physics:damping = 0.05235988
+                    float drive:angular:physics:maxForce = 2.9
+                    float drive:angular:physics:stiffness = 3.4906585
+                    uniform token drive:angular:physics:type = "force"
+                }
+
+                over "gripper"
+                {
+                    float drive:angular:physics:damping = 0.0052359877
+                    float drive:angular:physics:maxForce = 0.3
+                    float drive:angular:physics:stiffness = 0.34906584
+                    uniform token drive:angular:physics:type = "force"
+                }
+            }
+
+            over "gripper_link" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/PhysicsMaterials/gripper> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+            }
+
+            over "moving_jaw_so101_v1_link" (
+                prepend apiSchemas = ["MaterialBindingAPI"]
+            )
+            {
+                rel material:binding:physics = </World/PhysicsMaterials/gripper> (
+                    bindMaterialAs = "weakerThanDescendants"
+                )
+            }
+
+            over "root_joint"
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (2.9802322387695312e-8, 1.1920928955078125e-7, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+    }
+
+    def "Physics_Materials"
+    {
+        def Material "physics_material" (
+            prepend apiSchemas = ["PhysicsMaterialAPI"]
+        )
+        {
+            float physics:dynamicFriction = 1
+            float physics:restitution = 0
+            float physics:staticFriction = 0.2
+        }
+    }
+
+    def Cube "cube" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI", "PhysicsMeshCollisionAPI", "PhysxCollisionAPI", "PhysicsMassAPI", "PhysicsRigidBodyAPI", "PhysxRigidBodyAPI"]
+    )
+    {
+        float3[] extent = [(-0.015, -0.015, -0.015), (0.015, 0.015, 0.015)]
+        rel material:binding = </World/Looks/visual_material> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        rel material:binding:physics = </World/PhysicsMaterials/cube> (
+            bindMaterialAs = "strongerThanDescendants"
+        )
+        bool physics:collisionEnabled = 1
+        float physics:mass = 0.03
+        float physxCollision:contactOffset = 0.1
+        float physxCollision:minTorsionalPatchRadius = 0.8
+        float physxCollision:restOffset = 0
+        float physxCollision:torsionalPatchRadius = 1
+        float physxRigidBody:sleepThreshold = 0
+        double size = 0.03
+        quatd xformOp:orient = (1, 0, 0, 0)
+        double3 xformOp:scale = (1, 1, 1)
+        double3 xformOp:translate = (1.5, 1.4299999475479126, 0.054999999701976776)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+    }
+}
+

@@ -1,0 +1,8 @@
+[미션 5] t=909.52 상태 DONE → SEARCH (/mission/start 호출)
+[미션 5] t=909.52 LED red: LED = red
+[미션 5] t=909.55 상태 SEARCH → FOLLOW (라인 추종 노드 FOLLOW)
+[미션 5] t=939.28 상태 FOLLOW → ARRIVED (정지선에서 정지)
+[미션 5] t=939.28 상태 ARRIVED → LOADING (적재 시작 명령 발행)
+[미션 5] t=939.28 LED green: LED = green
+[미션 5] t=956.78 상태 LOADING → DONE (적재 완료 신호 수신)
+[미션 5] t=956.78 LED blue: LED = blue

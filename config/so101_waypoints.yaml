@@ -1,0 +1,118 @@
+# design_waypoints.py가 생성 (손으로 고치면 다음 생성 때 덮어씀). 관절 단위 rad.
+frame: so101 base_link (작업대 윗면 높이가 z = 0)
+cube_center_base:
+- 0.1661
+- -0.1273
+- 0.015
+bed_center_base:
+- 0.1965
+- 0.1492
+- 0.035
+gripper:
+  open: 1.0
+  release: 0.6
+  closed_cmd: -0.17
+interpolation: cubic
+waypoints:
+- name: ready
+  label: ① 준비
+  joints:
+    shoulder_pan: 0.7854
+    shoulder_lift: -1.08
+    elbow_flex: 0.56
+    wrist_flex: 1.58
+    wrist_roll: 0.0
+    gripper: 0.0
+  move_time: 2.0
+  dwell: 0.0
+  tcp_target_base:
+  - 0.1306
+  - -0.0918
+  - 0.1231
+  ik_pos_err_mm: 0.0
+  tool_tilt_deg: 29.27
+- name: approach
+  label: ② 접근
+  joints:
+    shoulder_pan: 0.7853
+    shoulder_lift: -0.3323
+    elbow_flex: 0.3039
+    wrist_flex: 1.5992
+    wrist_roll: 0.0
+    gripper: 1.0
+  move_time: 2.0
+  dwell: 0.0
+  tcp_target_base:
+  - 0.1428
+  - -0.1039
+  - 0.082
+  ik_pos_err_mm: 0.07
+  tool_tilt_deg: 0.0
+- name: grasp
+  label: ③ 파지
+  joints:
+    shoulder_pan: 0.7853
+    shoulder_lift: -0.2078
+    elbow_flex: 0.7174
+    wrist_flex: 1.0612
+    wrist_roll: 0.0
+    gripper: -0.17
+  move_time: 1.5
+  dwell: 1.0
+  tcp_target_base:
+  - 0.1428
+  - -0.1039
+  - 0.012
+  ik_pos_err_mm: 0.04
+  tool_tilt_deg: 0.0
+- name: lift
+  label: ④ 들어올리기
+  joints:
+    shoulder_pan: 0.7853
+    shoulder_lift: -0.3288
+    elbow_flex: 0.2635
+    wrist_flex: 1.636
+    wrist_roll: 0.0
+    gripper: -0.17
+  move_time: 1.5
+  dwell: 0.0
+  tcp_target_base:
+  - 0.1428
+  - -0.1039
+  - 0.087
+  ik_pos_err_mm: 0.09
+  tool_tilt_deg: 0.0
+- name: move
+  label: ⑤ 이동
+  joints:
+    shoulder_pan: -0.7578
+    shoulder_lift: -0.0098
+    elbow_flex: -0.0241
+    wrist_flex: 1.6046
+    wrist_roll: 0.0
+    gripper: -0.17
+  move_time: 2.5
+  dwell: 0.0
+  tcp_target_base:
+  - 0.1725
+  - 0.1265
+  - 0.08
+  ik_pos_err_mm: 0.04
+  tool_tilt_deg: 0.0
+- name: place
+  label: ⑥ 놓기
+  joints:
+    shoulder_pan: -0.7578
+    shoulder_lift: -0.0043
+    elbow_flex: 0.1543
+    wrist_flex: 1.4209
+    wrist_roll: 0.0
+    gripper: 0.6
+  move_time: 1.5
+  dwell: 1.0
+  tcp_target_base:
+  - 0.1725
+  - 0.1265
+  - 0.055
+  ik_pos_err_mm: 0.09
+  tool_tilt_deg: 0.0

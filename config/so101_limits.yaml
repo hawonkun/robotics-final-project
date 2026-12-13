@@ -1,0 +1,21 @@
+# URDF 관절 제한 (rad). 원격조작 명령을 이 범위로 자른다.
+source: so101_new_calib.urdf
+limits_rad:
+  shoulder_pan:
+  - -1.91986
+  - 1.91986
+  shoulder_lift:
+  - -1.74533
+  - 1.74533
+  elbow_flex:
+  - -1.69
+  - 1.69
+  wrist_flex:
+  - -1.65806
+  - 1.65806
+  wrist_roll:
+  - -2.74385
+  - 2.84121
+  gripper:
+  - -0.17453
+  - 1.74533

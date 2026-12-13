@@ -1,0 +1,29 @@
+{
+  "id": "A-03",
+  "wall_start": "2026-12-14 03:19:12",
+  "times": {
+    "follower_SEARCH": 0.5,
+    "follower_FOLLOW": 0.533,
+    "follower_APPROACH": 28.933,
+    "follower_ARRIVED": 30.0,
+    "arrived": 30.0
+  },
+  "dock": {
+    "along_m": -0.0019,
+    "across_m": -0.0004,
+    "yaw_deg": 0.23,
+    "bed_xy": [
+      1.3004,
+      1.2481
+    ],
+    "ok": true
+  },
+  "cube": null,
+  "frames": 442,
+  "line_lost_frames": 0,
+  "max_abs_error_px": 50.430824279785156,
+  "cube_max_z": 0.05500001087784767,
+  "final_mission_state": "IDLE",
+  "dock_ok": true,
+  "cube_ok": false
+}

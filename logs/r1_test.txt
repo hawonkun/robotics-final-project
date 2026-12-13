@@ -1,0 +1,19 @@
+# 2026-12-14 03:17:10
+출발 위치 (바퀴 축): (1.750, -1.050, 90.0°), r = 0.0318 m, L = 0.1 m
+== R1-1 LED 서비스 ==
+  color=red    → success=True message="LED = red"
+  color=green  → success=True message="LED = green"
+  color=blue   → success=True message="LED = blue"
+  color=purple → success=False message="알 수 없는 색: 'purple' (red|green|blue|off)"
+  color=off    → success=True message="LED = off"
+== R1-2 카메라 토픽 ==
+  /duckie/camera/image_raw (320, 240, 'rgb8'), 시뮬 2 s 동안 30장 → 15.0 Hz
+== R1-3 저수준: 좌우 바퀴 각속도 따로 명령 (/duckie/wheel_cmd) ==
+  ω_L = ω_R = 4 rad/s, 2 s (직진): 이동 0.253 m (기대 0.254), 회전 -0.2° (기대 +0.0), 바퀴 실측 ω = [3.97, 3.97] rad/s
+  ω_L = −2, ω_R = +2 rad/s, 2 s (제자리 좌회전): 이동 0.000 m (기대 0.000), 회전 +141.7° (기대 +145.8), 바퀴 실측 ω = [-2.19, 1.97] rad/s
+  ω_L = 0, ω_R = 3 rad/s, 1 s (왼쪽 바퀴 고정): 이동 0.046 m (기대 0.046), 회전 +53.3° (기대 +54.7), 바퀴 실측 ω = [0.02, 2.91] rad/s
+== R1-4 고수준: cmd_vel (v [m/s], ω [rad/s]) → diff_drive ==
+  v = 0.10, ω = 0, 3 s (전진): 이동 0.298 m (기대 0.300), 회전 -0.3° (기대 +0.0)
+  v = 0, ω = +1.0, π/2 s (반시계 90°): 이동 0.000 m (기대 0.000), 회전 +88.4° (기대 +90.0)
+  v = 0, ω = −1.0, π/2 s (시계 90°): 이동 0.000 m (기대 0.000), 회전 -88.8° (기대 -90.0)
+  v = 0, ω = 0, 2 s (정지): 이동 0.000 m (기대 0.000), 회전 +0.0° (기대 +0.0)

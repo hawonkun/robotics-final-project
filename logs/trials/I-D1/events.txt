@@ -1,0 +1,11 @@
+[미션 6] t=2449.05 상태 DONE → SEARCH (/mission/start 호출)
+[미션 6] t=2449.05 LED red: LED = red
+[미션 6] t=2449.08 상태 SEARCH → FOLLOW (라인 추종 노드 FOLLOW)
+[미션 6] t=2452.05 /mission/loaded 무시 (상태 FOLLOW, 이미 처리 False)
+[미션 6] t=2473.28 상태 FOLLOW → ARRIVED (정지선에서 정지)
+[미션 6] t=2473.28 상태 ARRIVED → LOADING (적재 시작 명령 발행)
+[미션 6] t=2473.28 /mission/arrived 무시 (상태 LOADING, 이미 처리 True)
+[미션 6] t=2473.28 LED green: LED = green
+[미션 6] t=2490.78 상태 LOADING → DONE (적재 완료 신호 수신)
+[미션 6] t=2490.78 LED blue: LED = blue
+[미션 6] t=2490.78 /mission/loaded 무시 (상태 DONE, 이미 처리 True)

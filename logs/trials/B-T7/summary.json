@@ -1,0 +1,33 @@
+{
+  "id": "B-T7",
+  "wall_start": "2026-12-14 03:25:09",
+  "times": {
+    "arm_ready": 0.533,
+    "arm_approach": 2.5,
+    "arm_grasp": 4.5,
+    "arm_lift": 7.0,
+    "arm_move": 8.5,
+    "arm_place": 11.0,
+    "arm_retreat": 13.5,
+    "arm_home": 16.0,
+    "arm_done": 18.0
+  },
+  "dock": null,
+  "cube": {
+    "rel_bed_xy_m": [
+      -0.035,
+      -0.0349
+    ],
+    "z_m": 0.09,
+    "moved_last_1s_m": 0.0,
+    "inside_bed": true,
+    "ok": true
+  },
+  "frames": 0,
+  "line_lost_frames": 0,
+  "max_abs_error_px": 0.0,
+  "cube_max_z": 0.12977372109889984,
+  "final_mission_state": "IDLE",
+  "dock_ok": false,
+  "cube_ok": true
+}

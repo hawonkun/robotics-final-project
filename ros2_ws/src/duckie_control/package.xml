@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>duckie_control</name>
+  <version>0.1.0</version>
+  <description>Duckiebot LED service, differential drive, vision line follower</description>
+  <maintainer email="team@example.com">team</maintainer>
+  <license>MIT</license>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>logistics_interfaces</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

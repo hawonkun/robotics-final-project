@@ -1,0 +1,18 @@
+[I-F1] 초기화: Duckiebot [0.3, 1.0, 0.0]
+  /mission/start: True 미션 6 시작
+[I-F1] 종료 조건: follower=SEARCH mission=STOP segment=, 시뮬 15.1 s
+{
+ "times": {
+  "mission_SEARCH": 0.5,
+  "follower_SEARCH": 0.5,
+  "mission_STOP": 15.567,
+  "follower_IDLE": 15.567
+ },
+ "dock": null,
+ "cube": null,
+ "dock_ok": false,
+ "cube_ok": false,
+ "line_lost_frames": 226,
+ "max_abs_error_px": 0.0,
+ "final_mission_state": "STOP"
+}

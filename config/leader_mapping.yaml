@@ -1,0 +1,11 @@
+# leader arm 원시값 → Isaac SO-101 관절각 대응 (leader_teleop.py의 변환식)
+#   q = sign · (raw − (range_min + range_max)/2) · 2π/4096 + offset   [rad]
+# sign·offset은 실물 leader arm을 연결해 관절마다 확인한 뒤 고친다 (README 6절 "방향·영점 확인 절차").
+# 아래 값은 확인 전 기본값이다: sign = +1, offset = 0.
+joints:
+  shoulder_pan:  {sign: 1, offset: 0.0}
+  shoulder_lift: {sign: 1, offset: 0.0}
+  elbow_flex:    {sign: 1, offset: 0.0}
+  wrist_flex:    {sign: 1, offset: 0.0}
+  wrist_roll:    {sign: 1, offset: 0.0}
+  gripper:       {sign: 1, closed: 0.0, open: 1.2}   # 방아쇠 행정 비율 → 시뮬 그리퍼 0(닫힘)~1.2 rad

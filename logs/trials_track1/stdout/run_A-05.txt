@@ -1,0 +1,27 @@
+[A-05] 초기화: Duckiebot [-0.35, -0.03, -10.0]
+[A-05] 종료 조건: follower=ARRIVED mission=IDLE segment=, 시뮬 19.9 s
+{
+ "times": {
+  "follower_SEARCH": 0.5,
+  "follower_FOLLOW": 0.533,
+  "follower_APPROACH": 19.333,
+  "follower_ARRIVED": 20.4,
+  "arrived": 20.4
+ },
+ "dock": {
+  "along_m": -0.0013,
+  "across_m": 0.0002,
+  "yaw_deg": -0.07,
+  "bed_xy": [
+   1.2998,
+   1.2487
+  ],
+  "ok": true
+ },
+ "cube": null,
+ "dock_ok": true,
+ "cube_ok": false,
+ "line_lost_frames": 0,
+ "max_abs_error_px": 97.68687438964844,
+ "final_mission_state": "IDLE"
+}

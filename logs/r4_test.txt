@@ -1,0 +1,15 @@
+# 2026-12-13 22:13:53 (source=fake)
+== R4-1 teleop 모드 전환 ==
+  set_mode teleop → True "모드 = teleop"
+  leader 명령 수신 390개, /so101/joint_command 전달 359개
+  전환 직후 첫 명령과 당시 실제 자세 차이 [deg] [5.7, 5.7, 5.8, 5.7, 5.7, 5.7]
+  정상 상태 (전환 2 s 이후) 추종: 지연 약 33 ms에서 팔 관절 RMS 오차 0.21°, 관절별 최대 오차 [deg] [0.34, 0.77, 1.64, 0.46, 0.11, 0.07]
+  명령 범위 [deg] [74.4, 91.3, 70.3, 120.0, 70.3, 60.2] (관절마다 다른 주기의 사인파)
+== R4-2 teleop 모드에서 경로점 실행 요청 ==
+  run_pick_place → False "현재 모드 teleop → waypoint 모드에서만 실행"
+== R4-3 waypoint 모드로 돌아가 경로점 실행, 실행 중 teleop 전환 요청 ==
+  set_mode waypoint → True "모드 = waypoint"
+  run_pick_place → True "시작 (예정 17.5 s)"
+  실행 중 set_mode teleop → False "경로점 실행 중에는 teleop으로 바꿀 수 없음"
+  실행 끝난 뒤 set_mode teleop → True "모드 = teleop"
+  set_mode waypoint → True "모드 = waypoint"

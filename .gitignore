@@ -1,0 +1,10 @@
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+logs/*.log
+logs/*.pgid
+logs/run_*.txt
+logs/r4_stdout.txt
+__pycache__/
+*.pyc
+

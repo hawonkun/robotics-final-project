@@ -1,0 +1,90 @@
+# 장면 배치와 로봇 치수 (Isaac 장면 스크립트와 ROS 노드가 함께 읽는다)
+# 단위: 길이 m, 각도 deg (yaw는 월드 +x에서 반시계), 질량 kg
+# 월드 좌표: z 위, 바닥면 z = 0
+
+floor:
+  size: [4.0, 4.0]
+  center: [0.6, 0.3]            # 트랙(x 0.55~1.75, y −1.15~1.75)과 작업대를 모두 덮음
+  color: [0.86, 0.86, 0.82]     # 밝은 회색: 검은 라인과 대비
+  friction: 0.8
+
+track:
+  line_width: 0.03              # 카메라 320 px 화면에서 약 35 px로 보이는 폭
+  line_color: [0.03, 0.03, 0.03]
+  # 경로 (sim/track_geom.py가 계산): 시작점에서 구간을 차례로 이어 붙인다.
+  #   straight: 길이 [m] / arc: 회전각 [deg] (+ 좌회전, − 우회전), radius [m]
+  # 직진 → 좌회전 → 직진 → 우회전 → 직진 → 우회전 급커브 → 직진 → 좌회전 급커브 → 직진(정지선·도킹)
+  # 도킹 위치(마지막 직선 x = 1.30, +y 방향)에서 거꾸로 설계했다. 평행한 라인끼리는 0.4 m 이상 떨어져
+  # 카메라 화면(바퀴 축 앞 약 0.1~0.25 m, 좌우 ±0.15 m)에 다른 구간이 같이 보이지 않는다.
+  start: [1.75, -1.15, 90.0]    # [x, y, 진행 방향 deg]
+  path:
+    - {straight: 0.40}               # → (1.75, −0.75)
+    - {arc: 90.0, radius: 0.40}      # 좌회전 → (1.35, −0.35), 진행 −x
+    - {straight: 0.40}               # → (0.95, −0.35)
+    - {arc: -90.0, radius: 0.40}     # 우회전 → (0.55, 0.05), 진행 +y
+    - {straight: 0.40}               # → (0.55, 0.45)
+    - {arc: -90.0, radius: 0.20}     # 우회전 급커브 → (0.75, 0.65), 진행 +x
+    - {straight: 0.35}               # → (1.10, 0.65)
+    - {arc: 90.0, radius: 0.20}      # 좌회전 급커브 → (1.30, 0.85), 진행 +y
+    - {straight: 0.90}               # → (1.30, 1.75): 정지선 앞 직선 0.65 m
+  stop_line:
+    center: [1.30, 1.50]        # 도킹 시 카메라 화면 가운데 부근에 보이도록 적재함 중심보다 0.25 m 앞
+    size_along: 0.04            # 진행 방향 폭
+    size_across: 0.18           # 라인을 가로지르는 길이 (작업대와 겹치지 않게)
+    color: [0.85, 0.05, 0.05]
+
+dock:
+  # 도킹 목표 = Duckiebot 적재함 중심의 목표 위치·방향
+  bed_center: [1.30, 1.25]
+  yaw_deg: 90.0
+  # 허용 오차 근거: 적재함 안쪽 0.102 m, 큐브 0.03 m → 큐브 중심이 적재함 중심에서 ±0.036 m 안이면 들어간다.
+  # 경로점 놓기 자체의 오차 여유(약 0.01 m)를 빼서 우선 ±0.025 m로 둔다. 시험 결과로 확인 후 확정 (docs/작업과정_기록.md).
+  tol_along: 0.025
+  tol_across: 0.025
+  tol_yaw_deg: 10.0
+
+workcell:
+  table: {min: [1.40, 1.00], max: [1.75, 1.60], height: 0.04, color: [0.72, 0.58, 0.40]}
+  so101:
+    pan_axis: [1.50, 1.25]      # shoulder_pan 회전축의 월드 위치 (작업대 위)
+    yaw_deg: 135.0              # base_link +x 방향. 큐브(90°)와 적재함(180°) 사이 → pan ±45°로 둘 다 닿음
+  cube:
+    size: 0.03
+    mass: 0.03
+    friction: 1.0
+    color: [0.85, 0.05, 0.05]
+    position: [1.50, 1.43]      # pan 축에서 +y로 0.18 m (작업대 위에 놓임)
+
+duckiebot:
+  wheel_radius: 0.0318          # r [m] — Duckietown 기본 kinematics 설정값 (dt-car-interface kinematics_node/default.yaml)
+  wheel_base: 0.10              # L, 좌우 바퀴 중심 사이 거리(윤거) [m]
+  wheel_width: 0.02
+  wheel_mass: 0.04
+  chassis_mass: 0.80
+  chassis_size: [0.16, 0.075, 0.03]
+  chassis_center_x: -0.01       # 바퀴 축 기준
+  bed_center_x: -0.04           # 적재함 중심 (바퀴 축 기준, 뒤쪽)
+  bed_inner: 0.102
+  bed_floor_z: 0.075            # 적재함 바닥 윗면의 지면 높이
+  bed_wall_h: 0.02
+  caster_x: -0.075
+  caster_radius: 0.01
+  # 캐스터 마찰: 0이면 정지 중에도 접촉 해석 오차로 0.2~0.4 mm/s 밀리고 회전한다 (작업과정_기록 9-1절).
+  # 볼 캐스터의 구름 저항 수준인 0.05 (결합 min → 바닥과 상관없이 0.05)
+  caster_friction: 0.05
+  camera:
+    x: 0.08                     # 바퀴 축 기준 앞쪽
+    height: 0.10                # 지면 기준
+    pitch_down_deg: 40.0        # 아래로 기울임: 화면 가운데 광선이 0.12 m 앞 바닥에 닿음
+    hfov_deg: 80.0
+    resolution: [320, 240]
+    rate_hz: 15.0
+  max_wheel_speed: 12.0         # rad/s (≈ 0.4 m/s)
+  wheel_drive: {damping: 2.0, max_torque: 0.3}   # 속도 drive: N·m·s/rad, N·m (0.2에서는 정지 후 0.3 mm/s로 밀림 → 2.0)
+  start: {x: 1.75, y: -1.05, yaw_deg: 90.0}   # 바퀴 축 중심. 첫 직선 위, 라인 시작점에서 0.10 m
+
+# 관절 drive (설정은 rad 단위, scene.py가 USD 규약인 deg 단위로 바꿔 넣는다)
+so101_drive:
+  arm:     {stiffness: 200.0, damping: 3.0, max_torque: 2.9}   # N·m/rad, N·m·s/rad, N·m (STS3215 정격 ≈ 2.9 N·m)
+  gripper: {stiffness: 20.0,  damping: 0.3, max_torque: 0.3}
+  jaw_friction: 1.0

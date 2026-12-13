@@ -1,0 +1,53 @@
+{
+  "id": "I-04",
+  "wall_start": "2026-12-14 03:53:15",
+  "times": {
+    "mission_SEARCH": 0.5,
+    "follower_SEARCH": 0.5,
+    "follower_FOLLOW": 3.2,
+    "mission_FOLLOW": 3.2,
+    "follower_APPROACH": 33.4,
+    "follower_ARRIVED": 34.2,
+    "arrived": 34.2,
+    "mission_ARRIVED": 34.2,
+    "follower_IDLE": 34.2,
+    "mission_LOADING": 34.2,
+    "arm_ready": 34.233,
+    "arm_approach": 36.2,
+    "arm_grasp": 38.2,
+    "arm_lift": 40.7,
+    "arm_move": 42.2,
+    "arm_place": 44.7,
+    "arm_retreat": 47.2,
+    "arm_home": 49.7,
+    "arm_done": 51.7,
+    "mission_DONE": 51.7
+  },
+  "dock": {
+    "along_m": -0.0023,
+    "across_m": -0.0013,
+    "yaw_deg": 0.78,
+    "bed_xy": [
+      1.3013,
+      1.2477
+    ],
+    "ok": true
+  },
+  "cube": {
+    "rel_bed_xy_m": [
+      0.0063,
+      0.0017
+    ],
+    "z_m": 0.09,
+    "moved_last_1s_m": 0.0,
+    "inside_bed": true,
+    "ok": true
+  },
+  "frames": 505,
+  "line_lost_frames": 107,
+  "max_abs_error_px": 155.63430786132812,
+  "cube_max_z": 0.12978427112102509,
+  "final_mission_state": "DONE",
+  "dock_ok": true,
+  "cube_ok": true
+}

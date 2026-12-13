@@ -1,0 +1,5 @@
+# SO-101 명령 모드 바꾸기 (한 번에 한 모드만 /so101/joint_command를 낸다)
+string mode       # "waypoint" | "teleop"
+---
+bool success
+string message

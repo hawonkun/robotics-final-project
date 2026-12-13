@@ -1,0 +1,32 @@
+[B-T1] 초기화: Duckiebot [1.3, 1.315, 90.0]
+  /so101/run_pick_place: True 시작 (예정 17.5 s)
+[B-T1] 종료 조건: follower=IDLE mission=IDLE segment=done, 시뮬 17.5 s
+{
+ "times": {
+  "arm_ready": 0.533,
+  "arm_approach": 2.5,
+  "arm_grasp": 4.5,
+  "arm_lift": 7.0,
+  "arm_move": 8.5,
+  "arm_place": 11.0,
+  "arm_retreat": 13.5,
+  "arm_home": 16.0,
+  "arm_done": 18.0
+ },
+ "dock": null,
+ "cube": {
+  "rel_bed_xy_m": [
+   -0.0263,
+   0.0002
+  ],
+  "z_m": 0.09,
+  "moved_last_1s_m": 0.0004,
+  "inside_bed": true,
+  "ok": true
+ },
+ "dock_ok": false,
+ "cube_ok": true,
+ "line_lost_frames": 0,
+ "max_abs_error_px": 0.0,
+ "final_mission_state": "IDLE"
+}

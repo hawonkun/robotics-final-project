@@ -1,0 +1,1 @@
+[미션 0] t=1846.55 /mission/arrived 무시 (상태 IDLE, 이미 처리 False)

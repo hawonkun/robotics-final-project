@@ -1,0 +1,52 @@
+[I-04] 초기화: Duckiebot [0.2, -0.2, -90.0]
+  /mission/start: True 미션 4 시작
+[I-04] 종료 조건: follower=IDLE mission=DONE segment=done, 시뮬 37.8 s
+{
+ "times": {
+  "mission_SEARCH": 0.5,
+  "follower_SEARCH": 0.5,
+  "follower_FOLLOW": 3.1,
+  "mission_FOLLOW": 3.1,
+  "follower_APPROACH": 19.767,
+  "follower_ARRIVED": 20.833,
+  "arrived": 20.833,
+  "mission_ARRIVED": 20.833,
+  "follower_IDLE": 20.833,
+  "mission_LOADING": 20.833,
+  "arm_ready": 20.867,
+  "arm_approach": 22.833,
+  "arm_grasp": 24.833,
+  "arm_lift": 27.333,
+  "arm_move": 28.833,
+  "arm_place": 31.333,
+  "arm_retreat": 33.833,
+  "arm_home": 36.333,
+  "arm_done": 38.333,
+  "mission_DONE": 38.333
+ },
+ "dock": {
+  "along_m": -0.0023,
+  "across_m": 0.0003,
+  "yaw_deg": -0.08,
+  "bed_xy": [
+   1.2997,
+   1.2477
+  ],
+  "ok": true
+ },
+ "cube": {
+  "rel_bed_xy_m": [
+   0.002,
+   0.001
+  ],
+  "z_m": 0.09,
+  "moved_last_1s_m": 0.0004,
+  "inside_bed": true,
+  "ok": true
+ },
+ "dock_ok": true,
+ "cube_ok": true,
+ "line_lost_frames": 39,
+ "max_abs_error_px": 152.19371032714844,
+ "final_mission_state": "DONE"
+}
