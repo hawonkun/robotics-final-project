@@ -8,3 +8,4 @@ logs/r4_stdout.txt
 __pycache__/
 *.pyc
 
+sim/local.env

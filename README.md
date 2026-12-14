@@ -66,7 +66,7 @@ SO-101이 경로점 방식으로 큐브를 Duckiebot 적재함에 싣는다 (Par
 ## 3. 디렉터리 구조
 
 ```
-isaac_logistics/
+robotics-final-project/
 ├── assets/so101/            SO-101 URDF·메시(공식 저장소), so101.usd (변환 결과)
 ├── assets/scene/            logistics_scene.usda (장면 저장본)
 ├── config/layout.yaml       장면 배치·로봇 치수·drive 게인 (Isaac과 ROS가 함께 읽음)
@@ -173,13 +173,18 @@ drive: 팔 K = 200 N·m/rad, D = 3 N·m·s/rad, 최대 2.9 N·m (STS3215 정격)
 
 **R4 원격조작** (실물 leader arm)
 ```bash
-# LeRobot이 설치된 Python 3.10 환경에서 (예: conda create -n lerobot python=3.10 && pip install 'lerobot[feetech]')
-#   source /opt/ros/humble/setup.bash 뒤 같은 셸에서 실행
-lerobot-calibrate --teleop.type=so101_leader --teleop.port=/dev/ttyACM0 --teleop.id=leader
-ros2 launch logistics_mission bringup.launch.py mission:=false teleop:=true teleop_source:=lerobot port:=/dev/ttyACM0 \
-     calibration_file:=~/.cache/huggingface/lerobot/calibration/teleoperators/so101_leader/leader.json
+# 처음 한 번: leader arm 읽기용 Feetech SDK, USB 장치 권한 (dialout은 다시 로그인해야 적용)
+pip install --user feetech-servo-sdk
+sudo usermod -aG dialout $USER
+#   보정 파일은 실습실 leader arm 것을 저장소에 넣어 두었다: config/calibration/leader_g7.json
+#   (모터에 기록된 Homing_Offset과 일치 확인, 노드가 시작할 때 다시 검사. 새로 보정하면 이 파일도 바꿔야 한다:
+#    lerobot-calibrate --teleop.type=so101_leader --teleop.port=/dev/ttyACM0 --teleop.id=leader_g7)
+source scripts/ros_env.sh
+ros2 launch logistics_mission bringup.launch.py mission:=false teleop:=true teleop_source:=feetech port:=/dev/ttyACM0 \
+     calibration_file:=config/calibration/leader_g7.json
 ros2 service call /so101/set_mode logistics_interfaces/srv/SetMode "{mode: teleop}"
 ```
+LeRobot을 쓰려면 `teleop_source:=lerobot` (LeRobot이 설치된 Python 3.10 셸에서. ROS 2 Humble이 Python 3.10이라 LeRobot은 0.4.x까지만 설치되고, 0.5.0부터는 Python 3.12 이상이 필요하다). 두 방식 모두 같은 레지스터(Present_Position)의 원시값을 읽는다.
 변환식: `q = sign·(raw − (range_min + range_max)/2)·2π/4096 + offset` [rad], 그리퍼는 행정 비율로 0~1.2 rad.
 **방향·영점 확인 절차**: 관절 하나씩 움직여 시뮬레이션이 같은 방향으로 도는지 보고, 반대면 `config/leader_mapping.yaml`의 `sign`을 −1로, 같은 자세에서 각도가 다르면 `offset`에 차이를 넣는다.
 장비 없이 시험: `teleop_source:=fake` (관절마다 다른 주기의 사인파), `python3 scripts/test_r4_modes.py`.

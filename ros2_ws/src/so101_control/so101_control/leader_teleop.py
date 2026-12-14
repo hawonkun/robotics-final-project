@@ -17,6 +17,7 @@
 
 소스
   --ros-args -p source:=lerobot  : 실물 leader arm (LeRobot 설치 필요, README 6절)
+  --ros-args -p source:=feetech  : 실물 leader arm, LeRobot 없이 Feetech SDK로 읽기 (pip install feetech-servo-sdk)
   --ros-args -p source:=fake     : 장비 없이 시험 (관절마다 느린 사인파 원시값)
 """
 from __future__ import annotations
@@ -89,6 +90,51 @@ class LeRobotSource:
         return {n: int(pos[n]) for n in ALL}
 
 
+class FeetechSource:
+    """LeRobot 없이 Feetech SDK(feetech-servo-sdk, import scservo_sdk)로 원시값을 읽는다.
+
+    LeRobotSource의 sync_read('Present_Position', normalize=False)와 같은 레지스터(주소 56, 2바이트)를
+    같은 모터 ID(shoulder_pan=1 … gripper=6), 같은 통신 속도(1 Mbps)로 읽으므로 원시값이 같다.
+    ROS 2 Humble의 Python 3.10에는 LeRobot 0.4.x까지만 설치되고, 설치하면 torch·numpy 2.x가 따라와
+    cv_bridge 등 ROS 패키지와 충돌한다. 읽기만 하며 토크·설정은 바꾸지 않는다.
+    """
+    ADDR_HOMING_OFFSET = 31
+    ADDR_PRESENT_POSITION = 56
+
+    def __init__(self, port, calib, logger, baud=1_000_000):
+        import scservo_sdk as scs
+        self.scs = scs
+        self.ids = {n: i + 1 for i, n in enumerate(ALL)}
+        self.port = scs.PortHandler(port)
+        if not (self.port.openPort() and self.port.setBaudRate(baud)):
+            raise RuntimeError(f'leader arm 포트를 열지 못함: {port}')
+        self.pk = scs.PacketHandler(0)
+        self.sync = scs.GroupSyncRead(self.port, self.pk, self.ADDR_PRESENT_POSITION, 2)
+        for i in self.ids.values():
+            self.sync.addParam(i)
+        self.last = None
+        # LeRobot은 보정 때 Homing_Offset을 모터에 써 두고 Present_Position은 그 값이 반영되어 나온다.
+        # 보정 파일이 이 팔의 것이 아니면 range_min/max의 기준이 달라 각도가 어긋나므로 먼저 확인한다.
+        bad = []
+        for n, i in self.ids.items():
+            v, res, _ = self.pk.read2ByteTxRx(self.port, i, self.ADDR_HOMING_OFFSET)
+            v = -(v & 0x7FF) if v & 0x800 else v      # 부호-크기 표현, 부호 비트 11
+            want = calib.get(n, {}).get('homing_offset')
+            if res != scs.COMM_SUCCESS or (want is not None and v != want):
+                bad.append(f'{n}(모터 {v if res == scs.COMM_SUCCESS else "읽기 실패"} / 파일 {want})')
+        if bad:
+            raise RuntimeError('보정 파일이 이 leader arm과 맞지 않음: ' + ', '.join(bad))
+        logger.info('leader arm 연결 (Feetech SDK), 보정 파일 homing_offset 일치')
+
+    def read(self, t):
+        if self.sync.txRxPacket() != self.scs.COMM_SUCCESS:
+            if self.last is None:
+                raise RuntimeError('leader arm 읽기 실패')
+            return self.last                            # 한 번 놓치면 직전 값 유지
+        self.last = {n: int(self.sync.getData(i, self.ADDR_PRESENT_POSITION, 2)) for n, i in self.ids.items()}
+        return self.last
+
+
 class LeaderTeleop(Node):
     def __init__(self):
         super().__init__('leader_teleop')
@@ -111,6 +157,10 @@ class LeaderTeleop(Node):
             self.calib = {n: {'range_min': 0, 'range_max': 4095} for n in ALL}
         if source == 'lerobot':
             self.src = LeRobotSource(dp('port', '/dev/ttyACM0').value, dp('leader_id', 'leader').value)
+        elif source == 'feetech':
+            if not calib_file:
+                raise RuntimeError('source:=feetech 에는 calibration_file(LeRobot 보정 JSON)이 필요함')
+            self.src = FeetechSource(dp('port', '/dev/ttyACM0').value, self.calib, self.get_logger())
         else:
             self.src = FakeSource(self.calib)
         self.pub = self.create_publisher(JointState, '/so101/joint_command/teleop', 10)

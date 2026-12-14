@@ -3,8 +3,8 @@
   ros2 launch logistics_mission bringup.launch.py                 # 통합 미션 (자동 시작)
   ros2 launch logistics_mission bringup.launch.py mission:=false drive:=true   # Part A 단독: 라인 추종 바로 시작
   ros2 launch logistics_mission bringup.launch.py mission:=false              # Part B-1 단독: /so101/run_pick_place 로 실행
-  ros2 launch logistics_mission bringup.launch.py mission:=false teleop:=true teleop_source:=lerobot \
-       calibration_file:=~/.cache/huggingface/lerobot/calibration/teleoperators/so101_leader/leader.json   # R4
+  ros2 launch logistics_mission bringup.launch.py mission:=false teleop:=true teleop_source:=feetech \
+       calibration_file:=config/calibration/leader_g7.json   # R4
 
 모든 노드는 use_sim_time = true (Isaac이 /clock 발행).
 """
@@ -72,7 +72,7 @@ def generate_launch_description():
         DeclareLaunchArgument('auto_start', default_value='true', description='미션 자동 시작'),
         DeclareLaunchArgument('drive', default_value='false', description='라인 추종을 바로 허용 (Part A 단독)'),
         DeclareLaunchArgument('teleop', default_value='false', description='leader arm 원격조작 노드 실행'),
-        DeclareLaunchArgument('teleop_source', default_value='fake', description='fake | lerobot'),
+        DeclareLaunchArgument('teleop_source', default_value='fake', description='fake | lerobot | feetech'),
         DeclareLaunchArgument('port', default_value='/dev/ttyACM0'),
         DeclareLaunchArgument('calibration_file', default_value=''),
         OpaqueFunction(function=setup),

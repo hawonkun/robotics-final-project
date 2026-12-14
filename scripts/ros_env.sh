@@ -7,4 +7,4 @@ source /opt/ros/humble/setup.bash
 source "$_LOGI_ROOT/ros2_ws/install/setup.bash"
 export ROS_DOMAIN_ID="${ROS_DOMAIN_ID:-1}"
 export LOGISTICS_ROOT="$_LOGI_ROOT"
-echo "ROS 2 Humble + isaac_logistics (ROS_DOMAIN_ID=$ROS_DOMAIN_ID)"
+echo "ROS 2 Humble + robotics-final-project (ROS_DOMAIN_ID=$ROS_DOMAIN_ID)"
